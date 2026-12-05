@@ -164,7 +164,7 @@
 									"type": "JsonSource",
 									"additionalColumns": [
 										{
-											"name": "new_cdc_timestamp",
+											"name": "cdc_timestamp",
 											"value": {
 												"value": "@activity('max_cdc').output.resultSets[0].rows[0].cdc_timestamp",
 												"type": "Expression"
@@ -189,7 +189,11 @@
 										"type": "JsonWriteSettings"
 									}
 								},
-								"enableStaging": false
+								"enableStaging": false,
+								"translator": {
+									"value": "@json('{\"type\":\"TabularTranslator\",\"mappings\":[{\"source\":{\"name\":\"new_cdc_timestamp\",\"type\":\"String\"},\"sink\":{\"path\":\"$[''cdc_timestamp'']\",\"type\":\"String\"}}],\"mapComplexValuesToString\":false}')",
+									"type": "Expression"
+								}
 							},
 							"inputs": [
 								{
@@ -199,7 +203,7 @@
 							],
 							"outputs": [
 								{
-									"referenceName": "ds_empty_json",
+									"referenceName": "ds_cdc",
 									"type": "DatasetReference"
 								}
 							]
